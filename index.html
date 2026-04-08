@@ -1,0 +1,374 @@
+✅ 1. PyScript (FINAL CORRECT)
+✔ Code:
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PyScript Loop</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+</head>
+<body>
+
+<h2>For Loop Output</h2>
+
+<py-script>
+for i in range(1, 6):
+    print(i)
+</py-script>
+
+</body>
+</html>
+✔ Theory (4 marks):
+
+PyScript is a framework that allows Python code to run in the browser.
+It uses the <py-script> tag to embed Python in HTML.
+It eliminates the need for backend execution.
+It is useful for data processing and simple scripting in web pages.
+
+✅ 2. JSON Object (FINAL CORRECT)
+✔ Code:
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JSON Object</h2>
+<p id="demo"></p>
+
+<script>
+let person = {
+    name: "John",
+    age: 25,
+    city: "Pune"
+};
+
+document.getElementById("demo").innerHTML =
+person.name + " " + person.age + " " + person.city;
+</script>
+
+</body>
+</html>
+✔ Theory (Improved):
+
+JSON (JavaScript Object Notation) is a lightweight data format.
+To convert JSON string into JavaScript object we use JSON.parse().
+To convert object into JSON string we use JSON.stringify().
+It is commonly used for data exchange between client and server.
+
+✅ 3. AngularJS Full Name (FIXED PROPERLY)
+
+⚠️ Important Fix: Always use module
+
+✔ Code:
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="myCtrl">
+
+First Name: <input ng-model="fname"><br><br>
+Last Name: <input ng-model="lname"><br><br>
+
+<h3>{{ fname + ' ' + lname }}</h3>
+
+<script>
+var app = angular.module("myApp", []);
+app.controller("myCtrl", function($scope) {
+    $scope.fname = "";
+    $scope.lname = "";
+});
+</script>
+
+</body>
+</html>
+✔ Theory:
+
+Interpolation is a data binding technique in AngularJS.
+It uses double curly braces {{ }} to display model data in the view.
+It automatically updates when the model changes.
+It simplifies dynamic content rendering.
+
+✅ 4. Input and Display (CORRECT)
+✔ Code:
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ctrl">
+
+Enter Name: <input ng-model="name">
+<h3>Hello {{name}}</h3>
+
+<script>
+angular.module("app", [])
+.controller("ctrl", function($scope){
+    $scope.name = "";
+});
+</script>
+
+</body>
+</html>
+✔ Theory:
+
+One-way binding updates only view from model.
+Two-way binding updates both model and view simultaneously.
+AngularJS uses ng-model for two-way binding.
+It keeps UI and data synchronized.
+
+✅ 5. Capital Full Name (CORRECT)
+✔ Code:
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ctrl">
+
+First Name: <input ng-model="fname">
+Last Name: <input ng-model="lname">
+
+<h3>{{ (fname + ' ' + lname) | uppercase }}</h3>
+
+<script>
+angular.module("app", [])
+.controller("ctrl", function($scope){
+    $scope.fname = "";
+    $scope.lname = "";
+});
+</script>
+
+</body>
+</html>
+✔ Theory:
+
+Yes, multiple filters can be applied in AngularJS.
+Filters are applied using | operator.
+Example: {{ name | uppercase | limitTo:5 }}
+Filters modify data before displaying it.
+
+✅ 6. Currency Format (CORRECT)
+✔ Code:
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ctrl">
+
+Enter Amount: <input type="number" ng-model="amount">
+
+<h3>{{ amount | currency:'₹' }}</h3>
+
+<script>
+angular.module("app", [])
+.controller("ctrl", function($scope){
+    $scope.amount = 0;
+});
+</script>
+
+</body>
+</html>
+✔ Theory:
+
+Filters are used to format data in AngularJS.
+They are applied using | symbol.
+Filters can be used in expressions and directives.
+Example: currency, uppercase, date.
+
+✅ 7. Keypress Count (FINAL FIX)
+✔ Code:
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ctrl">
+
+<input type="text" ng-keypress="count = count + 1">
+
+<h3>Count: {{count}}</h3>
+
+<script>
+angular.module("app", [])
+.controller("ctrl", function($scope){
+    $scope.count = 0;
+});
+</script>
+
+</body>
+</html>
+✔ Theory:
+
+AngularJS does not override original DOM events.
+It extends them using directives like ng-click.
+Original functionality remains intact.
+Angular adds additional behavior.
+
+✅ 8. Countries List (FIXED IMPORTANT ERROR)
+
+⚠️ Earlier mistake fixed → missing controller
+
+✔ Code:
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="ctrl">
+
+<ul>
+  <li ng-repeat="c in countries">
+    {{c}} - {{$index}}
+  </li>
+</ul>
+
+<script>
+angular.module("app", [])
+.controller("ctrl", function($scope){
+    $scope.countries = ["India","USA","UK","Japan"];
+});
+</script>
+
+</body>
+</html>
+✔ Theory:
+
+Context variables:
+
+$index → index number
+$first → first element
+$last → last element
+$even, $odd → styling
+✅ 9. Nested Controller (CORRECT)
+✔ Code:
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+
+<div ng-controller="parentCtrl">
+  <h3>{{msg}}</h3>
+
+  <div ng-controller="childCtrl">
+    <h4>{{msg}}</h4>
+  </div>
+</div>
+
+<script>
+var app = angular.module("app", []);
+
+Theory:
+
+$scope is an object that connects controller and view.
+It stores data and functions.
+It enables data binding.
+Changes in $scope reflect in UI.
+
+
+✅ 10. External Controller (AngularJS)
+✔ Code (FULL WORKING)
+index.html
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <title>External Controller</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="controller.js"></script>
+</head>
+<body>
+
+<div ng-controller="myCtrl">
+    <h2>{{message}}</h2>
+</div>
+
+</body>
+</html>
+controller.js
+var app = angular.module("myApp", []);
+
+app.controller("myCtrl", function($scope){
+    $scope.message = "Hello from External Controller!";
+});
+✔ Theory (4–5 marks)
+
+An internal controller is defined inside the HTML file using <script> tag.
+An external controller is defined in a separate JavaScript file.
+External controllers improve code reusability and maintainability.
+They help in organizing large applications properly.
+
+✅ 11. React CSS Approaches (FULL CODE)
+✔ Code (Complete Example)
+App.js
+import React from "react";
+import "./style.css";
+import styles from "./style.module.css";
+
+function App() {
+
+  const inlineStyle = {
+    color: "red",
+    fontSize: "24px"
+  };
+
+  return (
+    <div>
+      <h2 style={inlineStyle}>Inline CSS Example</h2>
+
+      <h2 className="external">Stylesheet CSS Example</h2>
+
+      <h2 className={styles.module}>CSS Module Example</h2>
+    </div>
+  );
+}
+
+export default App;
+style.css
+.external {
+  color: blue;
+  font-weight: bold;
+}
+style.module.css
+.module {
+  color: green;
+  font-style: italic;
+}
+✔ Theory (4–5 marks)
+
+Inline CSS is applied directly inside JSX using the style attribute.
+Stylesheet CSS is applied globally using external .css files.
+CSS Modules are locally scoped and avoid naming conflicts.
+CSS Modules are preferred in large React applications.
+
+✅ 12. React useState Hook (FULL CODE)
+✔ Code:
+import React, { useState } from "react";
+
+function App() {
+
+  const [name, setName] = useState("");
+
+  return (
+    <div>
+      <h2>Enter Your Name:</h2>
+
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+
+      <h3>Hello {name}</h3>
+    </div>
+  );
+}
+
+export default App;
+✔ Theory (4–5 marks)
+
+useState() is a React Hook used in functional components.
+It is used to store and update component state.
+It returns two values: state variable and setter function.
+It enables dynamic updates in UI when data changes.
